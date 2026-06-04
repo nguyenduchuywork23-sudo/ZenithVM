@@ -1,0 +1,32 @@
+# .NET build
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Local test / smoke (if copied into tree)
+smoke_*
+mysecret_*
+vm_*.log
+vm_trace_calls.txt
+zenith_done/
+blueprint_gate.log
+
+# Generated corpus output
+**/corpus_protected.json
+**/corpus_original.json
+**/corpus_vm.log
+
+# Archives & binaries
+*.zip
+*.exe
+*.dll
+
+# Scratch / IDE
+.tmp/
+.agent/
+
+# OS
+Thumbs.db
+.DS_Store

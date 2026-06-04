@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ZenithVM.Shared\ZenithVM.Shared.csproj" />
+    <ProjectReference Include="..\ZenithVM.Core\ZenithVM.Core.csproj" />
+    <ProjectReference Include="..\ZenithVM.VM\ZenithVM.VM.csproj" />
+    <ProjectReference Include="..\ZenithVM.Virtualization\ZenithVM.Virtualization.csproj" />
+    <ProjectReference Include="..\ZenithVM.Protector\ZenithVM.Protector.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="dnlib" Version="4.4.0" />
+  </ItemGroup>
+</Project>

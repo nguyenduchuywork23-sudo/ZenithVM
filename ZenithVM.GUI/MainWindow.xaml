@@ -1,0 +1,141 @@
+﻿<Window x:Class="ZenithVM.GUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="ZenithVM - The Ultimate .NET Virtualization" Height="650" Width="1000"
+        Background="#0A0A12" WindowStyle="None" AllowsTransparency="True"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <Style x:Key="GlassButton" TargetType="Button">
+            <Setter Property="Background" Value="#1A1A2E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#3D3D5C"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NeonButton" TargetType="Button" BasedOn="{StaticResource GlassButton}">
+            <Setter Property="Background" Value="#6A00FF"/>
+            <Setter Property="BorderBrush" Value="#B026FF"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#8A2BE2"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="#B026FF" BlurRadius="20" ShadowDepth="0"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="20" BorderBrush="#2D2D44" BorderThickness="1.5" Background="#0A0A12" ClipToBounds="True">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="#11111F" BorderBrush="#2D2D44" BorderThickness="0,0,1,0">
+                <StackPanel Margin="20">
+                    <TextBlock Text="ZENITH VM" Foreground="#B026FF" FontSize="26" FontWeight="Black" Margin="0,0,0,40">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#B026FF" BlurRadius="10" ShadowDepth="0"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    
+                    <Button Content="🏠 Dashboard" Style="{StaticResource GlassButton}" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+                    <Button Content="🛡️ Protections" Style="{StaticResource GlassButton}" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+                    <Button Content="⚙️ Settings" Style="{StaticResource GlassButton}" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+                    <Button Content="❓ Help" Style="{StaticResource GlassButton}" Margin="0,0,0,10" HorizontalContentAlignment="Left"/>
+                    
+                    <Separator Background="#2D2D44" Margin="0,20"/>
+                    
+                    <TextBlock Text="MODE: ULTIMATE" Foreground="#00F2FF" FontSize="12" Opacity="0.7"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Column="1" Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="180"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                    <TextBlock Text="Welcome, Architect" Foreground="White" FontSize="28" FontWeight="Bold"/>
+                    <TextBlock Text="Secure your .NET Assemblies with the Void Virtualization Engine." Foreground="#8888AA" FontSize="14"/>
+                </StackPanel>
+
+                <!-- Drop Zone -->
+                <Border Grid.Row="1" CornerRadius="15" BorderBrush="#3D3D5C" BorderThickness="2" Background="#161625" 
+                        AllowDrop="True" Drop="Border_Drop" Cursor="Hand">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="BorderBrush" Value="#00F2FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="📥" FontSize="60" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="FileNameText" Text="Drag &amp; Drop Assembly Here" Foreground="#8888AA" FontSize="18" FontWeight="Medium" HorizontalAlignment="Center"/>
+                        <TextBlock Text=".dll or .exe" Foreground="#555577" FontSize="12" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Logs and Action -->
+                <Grid Grid.Row="2" Margin="0,20,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="200"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border CornerRadius="10" Background="#05050A" BorderBrush="#2D2D44" BorderThickness="1" Margin="0,0,20,0">
+                        <ScrollViewer>
+                            <ItemsControl x:Name="LogViewer" Margin="10">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" Foreground="#00FF41" FontFamily="Consolas" FontSize="12" Margin="0,2"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <Button x:Name="VirtBtn" Content="VIRTUALIZE" Style="{StaticResource NeonButton}" Height="50" Click="VirtBtn_Click"/>
+                        <TextBlock Text="ZENITH VOID ENGINE v1.0" Foreground="#3D3D5C" FontSize="10" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+            
+            <!-- Window Controls -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="15">
+                <Button Content="—" Background="Transparent" BorderThickness="0" Foreground="White" Width="30" Height="30" Click="Minimize_Click"/>
+                <Button Content="✕" Background="Transparent" BorderThickness="0" Foreground="White" Width="30" Height="30" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

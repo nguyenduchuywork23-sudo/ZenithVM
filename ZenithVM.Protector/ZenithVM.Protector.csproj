@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="dnlib" Version="4.4.0" />
+    <ProjectReference Include="..\ZenithVM.Shared\ZenithVM.Shared.csproj" />
+    <ProjectReference Include="..\ZenithVM.Core\ZenithVM.Core.csproj" />
+    <ProjectReference Include="..\ZenithVM.VM\ZenithVM.VM.csproj" />
+    <ProjectReference Include="..\ZenithVM.Virtualization\ZenithVM.Virtualization.csproj" />
+  </ItemGroup>
+
+  <Target Name="PackNet472Runtime" AfterTargets="Build" Condition="'$(TargetFramework)' == 'net9.0'">
+    <MSBuild
+      Projects="..\ZenithVM.Shared\ZenithVM.Shared.csproj;..\ZenithVM.Core\ZenithVM.Core.csproj;..\ZenithVM.VM\ZenithVM.VM.csproj"
+      Targets="Build"
+      Properties="Configuration=$(Configuration);TargetFramework=net472" />
+
+    <ItemGroup>
+      <Net472RuntimeFiles Include="..\ZenithVM.Shared\bin\$(Configuration)\net472\ZenithVM.Shared.dll" />
+      <Net472RuntimeFiles Include="..\ZenithVM.Shared\bin\$(Configuration)\net472\ZenithVM.Shared.pdb" />
+      <Net472RuntimeFiles Include="..\ZenithVM.Core\bin\$(Configuration)\net472\ZenithVM.Core.dll" />
+      <Net472RuntimeFiles Include="..\ZenithVM.Core\bin\$(Configuration)\net472\ZenithVM.Core.pdb" />
+      <Net472RuntimeFiles Include="..\ZenithVM.VM\bin\$(Configuration)\net472\ZenithVM.VM.dll" />
+      <Net472RuntimeFiles Include="..\ZenithVM.VM\bin\$(Configuration)\net472\ZenithVM.VM.pdb" />
+    </ItemGroup>
+
+    <MakeDir Directories="$(OutputPath)runtime\net472" />
+    <Copy SourceFiles="@(Net472RuntimeFiles)" DestinationFolder="$(OutputPath)runtime\net472" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
